@@ -73,7 +73,7 @@ function createOrderRepository(db) {
   }
 
   
-   // Finds a single order by its numeric ID. Returns undefined if not found. 
+  // Finds a single order by its numeric ID. Returns undefined if not found.
   function findById(orderId) {
     const statement = db.prepare('SELECT * FROM production_orders WHERE id = ?');
     return statement.get(orderId);
@@ -142,8 +142,8 @@ function createOrderRepository(db) {
     return insertOrderTransaction(orderData);
   }
 
-  //Updates an order's status, sets started_at / completed_at timestamps,
-  //and writes a new entry to order_status_history in one transaction.
+  // Updates an order's status, sets started_at / completed_at timestamps,
+  // and writes a new entry to order_status_history in one transaction.
   function updateStatus(existingOrder, nextStatus, note) {
     const updateTransaction = db.transaction(function () {
       const now = new Date().toISOString();

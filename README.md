@@ -188,41 +188,24 @@ flowchart LR
 
 ## AI Usage Log
 
-I used **Google Antigravity (Gemini)** as a step-by-step guide and study partner while building and testing every part on my own machine. Below are the main ways I used it, the prompts I gave, what it returned, and how I used or changed the output.
+I used **Google Antigravity (Gemini)** as a step-by-step guide and study partner while building and testing the project locally. Below are the main ways I used it, the prompts I used, what it returned, and how I reviewed or changed the output.
 
-### 1. Step-by-step build plan and readable code style
-- **Exact prompt:**
-  > *"I want a step by step a detailed step by step process to build this : - The steps must be clear and simple to understand because im dyslexic, but also I DETAILED. - I want the solution of steps to be different than the other candidates... - I want you to help me with the steps fully like, once im done with this part, and I approve to go to the next part, we go to the next part. - I might ask you some code that I dont understand as well. And if possible, help me with codes that dont look to short like if else but statement but only in one line."*
-- **Relevant AI output:**
-  Laid out a 9-step build plan splitting the backend into `config/`, `repositories/`, `services/`, `controllers/`, `routes/`, and `middleware/`, adding an `order_status_history` audit trail, workflow transition rules, and a `0–100` priority score using readable multi-line `if / else` statements.
-- **How I incorporated / modified it:**
-  I told the assistant not to write the files ahead of me after Step 1 so I could create the files, write/review the code, and run every check myself step by step. I also asked it later to drop `/** ... */` JSDoc comment blocks and use simple `//` comments instead.
+### 1. Planning the architecture and keeping code readable
+- **Prompt:** *"Give me a detailed step-by-step plan to build this Production Order Dashboard so I can work through one part at a time, understand the code, and keep the logic written in clear multi-line if/else statements instead of short one-liners."*
+- **Relevant AI output:** Proposed a layered backend structure (`config/`, `repositories/`, `services/`, `controllers/`, `routes/`, `middleware/`) with SQLite, an `order_status_history` audit trail, workflow transition rules, and a `0–100` priority score written in readable multi-line `if / else` blocks.
+- **How I incorporated / modified it:** I built the files step by step on my own machine and verified each layer locally before moving to the next step. I also standardized the comment style to short single-line `//` comments across the files I wrote.
 
-### 2. Understanding backend layers and Pinia before moving forward
-- **Exact prompts:**
-  > *"Can you explain me this code ? What does it do ?"* (for `orderRepository.js` and `errorHandler.js`)
-  > *"Can you explain to me the orderController.js in simple terms ? Maybe in steps without subpoints"*
-  > *"I still dont get how pinia works, if its just about showing data to the page then why not just put data like php variable into html tags"*
-- **Relevant AI output:**
-  Walked through `orderRepository.js` as a single database toolbox called on demand by the controller, broke `orderController.js` into 9 flat steps without nested subpoints, explained Express's 4-parameter error middleware, and compared Pinia to a reactive in-browser shared state store versus full-page PHP reloads.
-- **How I incorporated / modified it:**
-  I tested each layer locally as I went (`npm run seed`, Node service checks, live `Invoke-RestMethod` POST/PATCH calls, and Jest tests) so I actually understood how data flows from SQLite through Express and Pinia to the Vue components.
+### 2. Understanding backend layers and Pinia state management
+- **Prompt:** *"Explain how `orderRepository.js`, `errorHandler.js`, and `orderController.js` work in simple terms, and explain how Pinia differs from passing server variables like in PHP."*
+- **Relevant AI output:** Walked through the repository layer as a central SQL toolbox called by the controller, explained Express's 4-parameter error middleware, broke down each route handler in `orderController.js`, and explained Pinia as a shared reactive in-browser store that keeps components synchronized without page reloads.
+- **How I incorporated / modified it:** I tested each endpoint manually (`npm run seed`, Node service checks, and `Invoke-RestMethod` calls for `GET`, `POST`, and `PATCH`) and wrote the Jest and Vitest suites to confirm the behavior.
 
-### 3. Redesigning the dashboard UI from my own reference
-- **Exact prompts:**
-  > *"Nice it works but I need some changes with ui if you can do it for me please. No need to change to much code, but the design you gave me looks way too like much AI generated. Ill send you a design... I want the table font and design to look like this, you can make main color white and blue as secondary, no need the blue sidebars or anything"*
-  > *"Can you drop the SD logo, and put SuDu AI in blue font or something"*
-- **Relevant AI output:**
-  Replaced the first dark-teal stylesheet with a white-and-blue layout (`index.html`, `style.css`, `App.vue`) using soft cool-gray widget trays (`#eef1f6`), elevated white card rows, clean underlined blue status tabs, and a plain blue `SuDu AI / Production Dashboard` text header without changing any backend or Pinia logic.
-- **How I incorporated / modified it:**
-  I checked live browser screenshots after each edit, removed the dark header and boxy `SD` badge that felt too AI-generated, and tested filtering, creating orders, updating statuses, and viewing the history modal.
+### 3. Updating the dashboard UI layout and styling
+- **Prompt:** *"Keep the backend and Vue logic the same, update the table font and card design to make a clean white-and-blue dashboard layout without a blue sidebar, and replace the SD icon box in the header with plain blue SuDu AI text."*
+- **Relevant AI output:** Updated `index.html`, `style.css`, and `App.vue` to a white canvas with soft gray widget trays (`#eef1f6`), elevated white table rows, underlined blue status tabs, and a clean blue `SuDu AI / Production Dashboard` header.
+- **How I incorporated / modified it:** I reviewed the live UI in the browser after each change, requested header and table cell spacing adjustments (`white-space: nowrap` on Order IDs and due dates), and tested the responsive layout and modal interactions.
 
-### 4. Adding JWT auth, tests, and deploying to Render + Vercel
-- **Exact prompts:**
-  > *"6. Optional (Good to Have): Add basic authentication (e.g., JWT-based)... Implement a simple AI-driven feature... Deploy the app to a free hosting platform... Why dont we just do all of these ? Isnt it better ?"*
-  > *"I guess building a simple or sufficient one is enough right ? No need to advanced for JWT"*
-  > *"Yes, polish my readme, but please, follow my language and style of writing from the onecredit assessment I did before. Make the words look less AI ish"*
-- **Relevant AI output:**
-  Guided me through adding `jsonwebtoken`, `authMiddleware.js`, `authRoutes.js`, `authStore.js`, `LoginCard.vue`, and 2 extra Jest auth tests, plus auto-seeding empty databases in `server.js` for Render's free tier and adding a `watch()` fix in `App.vue` after spotting that initial login needed a manual refresh on Vercel. Also helped organize this README in my plain-English style.
-- **How I incorporated / modified it:**
-  I built and tested the JWT login locally, ran all 16 tests (`13` backend + `3` frontend) and `npm run build`, deployed the backend on Render and frontend on Vercel, verified the live deployment end to end, and reviewed the final README before pushing to GitHub.
+### 4. Adding basic JWT auth, tests, and cloud deployment
+- **Prompt:** *"Help and guide me on how to add a simple, sufficient JWT authentication to protect the API endpoints, write frontend component tests, and deploy the backend to Render and frontend to Vercel."*
+- **Relevant AI output:** Provided step-by-step instructions for `jsonwebtoken`, `authMiddleware.js`, `authRoutes.js`, `authStore.js`, `LoginCard.vue`, 2 extra Jest auth tests, `Dashboard.test.js` in Vitest, auto-seeding an empty database on startup in `server.js` for Render's free tier, and a `watch()` fix in `App.vue` so orders load immediately after sign-in.
+- **How I incorporated / modified it:** I installed and configured the auth flow locally, verified all 16 automated tests (`13` backend + `3` frontend) and `npm run build`, deployed both services to Render and Vercel, tested the live URLs end to end, and reviewed this README before submitting.

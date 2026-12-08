@@ -2,7 +2,6 @@
 import { ref } from 'vue';
 import { useAuthStore } from '../stores/authStore';
 
-const emit = defineEmits(['logged-in']);
 const authStore = useAuthStore();
 
 const email = ref('');
@@ -22,11 +21,7 @@ function getSignInButtonText() {
 }
 
 async function handleLoginSubmit() {
-  const result = await authStore.login(email.value, password.value);
-
-  if (result.ok) {
-    emit('logged-in');
-  }
+  await authStore.login(email.value, password.value);
 }
 </script>
 

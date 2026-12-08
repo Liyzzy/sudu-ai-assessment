@@ -93,8 +93,8 @@ function pickRecommendedOrder(activeOrders) {
 // Creates all HTTP route handler functions for Production Orders.
 function createOrderController(orderRepository) {
 
-   // GET /api/orders
-   // Supports query params: status, search, sort, page, limit.
+  // GET /api/orders
+  // Supports query params: status, search, sort, page, limit.
   function listOrders(req, res, next) {
     try {
       const rawStatus = req.query.status;
@@ -173,8 +173,8 @@ function createOrderController(orderRepository) {
   }
 
   
-   // POST /api/orders
-   // Creates a brand-new production order after validating input.
+  // POST /api/orders
+  // Creates a brand-new production order after validating input.
   function createOrder(req, res, next) {
     try {
       const validation = validateCreateOrderInput(req.body);
@@ -198,8 +198,8 @@ function createOrderController(orderRepository) {
     }
   }
 
-   // PATCH /api/orders/:id
-   // Updates an order's status using workflow rules and logs the change to history.
+  // PATCH /api/orders/:id
+  // Updates an order's status using workflow rules and logs the change to history.
   function updateOrderStatus(req, res, next) {
     try {
       const orderId = Number(req.params.id);
@@ -270,10 +270,8 @@ function createOrderController(orderRepository) {
     }
   }
 
-  /**
-   * GET /api/orders/:id/history
-   * Returns the audit trail of status changes for one order.
-   */
+  // GET /api/orders/:id/history
+  // Returns the audit trail of status changes for one order.
   function getOrderHistory(req, res, next) {
     try {
       const orderId = Number(req.params.id);

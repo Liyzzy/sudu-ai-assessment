@@ -1,6 +1,6 @@
 const VALID_STATUSES = ['Pending', 'In Progress', 'Completed'];
 
-// See if the date is a valid calendar date or or not
+// Checks if the date is a valid calendar date in YYYY-MM-DD format
 function isValidDateString(dateValue) {
   if (typeof dateValue !== 'string') {
     return false;
@@ -36,10 +36,8 @@ function isValidDateString(dateValue) {
   return true;
 }
 
-/**
- * Validates the request body when creating a new production order.
- * Returns { isValid, errors, cleanedData }.
- */
+// Validates the request body when creating a new production order
+// Returns { isValid, errors, cleanedData }
 function validateCreateOrderInput(payload) {
   const errors = [];
 
@@ -115,9 +113,7 @@ function validateCreateOrderInput(payload) {
   };
 }
 
-/**
- * Validates that a status value is one of the 3 allowed production statuses.
- */
+// Validates that a status value is one of the 3 allowed production statuses
 function validateStatusInput(statusValue) {
   if (typeof statusValue !== 'string') {
     return {

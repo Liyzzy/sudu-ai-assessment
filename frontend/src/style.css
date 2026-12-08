@@ -28,7 +28,7 @@ select:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-/* Clean White Top Bar (No Blue Sidebar) */
+/* Top Navigation Bar */
 .top-header {
   background-color: #ffffff;
   border-bottom: 1px solid #e6eaf0;
@@ -101,7 +101,7 @@ select:focus-visible {
   gap: 1.35rem;
 }
 
-/* HighPoint-Style Greeting & Underlined Blue Tab Bar */
+/* Page Subheader & Status Tabs */
 .page-subheader {
   display: flex;
   flex-wrap: wrap;
@@ -470,7 +470,7 @@ select:focus-visible {
   flex: 1;
 }
 
-/* HighPoint-Style Elevated White Row-Slat Table */
+/* Elevated Row Table */
 .table-wrapper {
   width: 100%;
   overflow-x: auto;

@@ -52,7 +52,17 @@ function handleRecommendedAction() {
 
 <template>
   <section class="recommend-card" aria-label="AI recommended next production order">
-    <template v-if="orderStore.recommendedNextOrder">
+    <template v-if="orderStore.isLoading">
+      <div>
+        <span class="recommend-tag">SuDu AI Priority Recommendation</span>
+        <h2 class="recommend-title">Loading production queue...</h2>
+        <p class="recommend-meta">
+          Fetching active orders and calculating priority scores.
+        </p>
+      </div>
+    </template>
+
+    <template v-else-if="orderStore.recommendedNextOrder">
       <div>
         <span class="recommend-tag">SuDu AI Priority Recommendation</span>
 

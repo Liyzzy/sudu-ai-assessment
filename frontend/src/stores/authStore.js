@@ -45,11 +45,12 @@ export const useAuthStore = defineStore('auth', {
 
       try {
         const result = await loginUser(email, password);
-        this.token = result.token;
-        this.user = result.user;
-
+        // Save to localStorage first so orderApi reads the token immediately when watchers fire
         localStorage.setItem(TOKEN_STORAGE_KEY, result.token);
         localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(result.user));
+
+        this.token = result.token;
+        this.user = result.user;
 
         return { ok: true };
       } catch (error) {

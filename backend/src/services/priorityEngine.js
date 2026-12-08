@@ -131,9 +131,7 @@ function calculateOrderPriority(order, referenceDate) {
   };
 }
 
-/**
- * Returns a copy of an order with priority details and the next recommended status attached.
- */
+// Returns a copy of an order with priority details and the next recommended status attached
 function attachPriorityToOrder(order, referenceDate) {
   const priority = calculateOrderPriority(order, referenceDate);
   const nextStatus = getNextRecommendedStatus(order.status);

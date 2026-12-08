@@ -40,16 +40,19 @@ function isTabActive(statusName) {
   return false;
 }
 
+function getTabAriaCurrent(statusName) {
+  if (isTabActive(statusName)) {
+    return 'page';
+  }
+
+  return undefined;
+}
+
 function handleTabClick(statusName) {
   orderStore.setStatusFilter(statusName);
 }
 
 function handleRefreshClick() {
-  orderStore.loadOrders();
-}
-
-function handleLoginSuccess() {
-  orderStore.clearMessages();
   orderStore.loadOrders();
 }
 
@@ -69,7 +72,7 @@ function getSignedInUserName() {
 </script>
 
 <template>
-  <LoginCard v-if="!authStore.isAuthenticated" @logged-in="handleLoginSuccess" />
+  <LoginCard v-if="!authStore.isAuthenticated" />
 
   <div v-else>
     <header class="top-header" role="banner">
@@ -110,7 +113,7 @@ function getSignedInUserName() {
             type="button"
             class="status-tab"
             :class="{ 'status-tab-active': isTabActive(tab) }"
-            :aria-current="isTabActive(tab) ? 'page' : undefined"
+            :aria-current="getTabAriaCurrent(tab)"
             @click="handleTabClick(tab)"
           >
             {{ tab }}

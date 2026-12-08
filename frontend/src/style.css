@@ -520,6 +520,11 @@ select:focus-visible {
   border-bottom-left-radius: 3px;
   color: #2563eb;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.orders-table tbody td:nth-child(5) {
+  white-space: nowrap;
 }
 
 .orders-table tbody td:last-child {

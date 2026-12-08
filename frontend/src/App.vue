@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from 'vue';
+import { onMounted, watch } from 'vue';
 import { useAuthStore } from './stores/authStore';
 import { useOrderStore } from './stores/orderStore';
 import LoginCard from './components/LoginCard.vue';
@@ -18,6 +18,19 @@ onMounted(function () {
     orderStore.loadOrders();
   }
 });
+
+// Automatically load orders right when the user signs in
+watch(
+  function () {
+    return authStore.isAuthenticated;
+  },
+  function (isLoggedIn) {
+    if (isLoggedIn) {
+      orderStore.clearMessages();
+      orderStore.loadOrders();
+    }
+  }
+);
 
 function isTabActive(statusName) {
   if (orderStore.filters.status === statusName) {
